@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="refresh" content="0;url=https://mtrustmedicals.github.io/"/>
+  <title>MTrust Medicals</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f0f7ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #1a4a6b;
+      text-align: center;
+    }
+
+    .pill {
+      font-size: 3rem;
+      animation: spin 2s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(15deg); }
+      75%  { transform: rotate(-15deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    h2 { margin: 1rem 0 0.4rem; font-size: 1.3rem; }
+    p  { margin: 0; font-size: 0.9rem; color: #5a80a0; }
+
+    .tip {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #3a70a0;
+      background: #ddeeff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      max-width: 300px;
+      opacity: 0;
+      animation: fadeIn 0.5s 1s forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    a { color: #1a7fd4; font-size: 0.85rem; margin-top: 1.5rem; display: block; }
+  </style>
+</head>
+<body>
+  <div class="pill">💊</div>
+  <h2>Taking you to MTrust Medicals…</h2>
+  <p>Hang tight, redirecting now!</p>
+
+  <div class="tip" id="tip">💡 Did you know? Staying hydrated improves focus by up to 30%!</div>
+
+  <a href="https://mtrustmedicals.github.io/">Not redirecting? Click here →</a>
+
+  <script>
+    // Redirect immediately via JS too (belt & suspenders with meta refresh)
+    window.location.replace("https://mtrustmedicals.github.io/");
+
+    // Cycle fun health tips if somehow still here
+    const tips = [
+      "💡 Did you know? Staying hydrated improves focus by up to 30%!",
+      "🥦 Eating veggies daily can cut heart disease risk significantly.",
+      "😴 7–9 hours of sleep helps your body repair and recharge.",
+      "🚶 A 10-minute walk after meals aids digestion wonderfully.",
+      "🌞 Morning sunlight helps regulate your body clock naturally.",
+    ];
+    let i = 0;
+    const tipEl = document.getElementById('tip');
+    setInterval(() => {
+      i = (i + 1) % tips.length;
+      tipEl.style.opacity = 0;
+      setTimeout(() => {
+        tipEl.textContent = tips[i];
+        tipEl.style.opacity = 1;
+      }, 300);
+    }, 3000);
+  </script>
+</body>
+</html>
